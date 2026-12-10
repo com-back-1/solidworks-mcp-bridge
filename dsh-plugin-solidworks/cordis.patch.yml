@@ -1,0 +1,22 @@
+# dsh-plugin-solidworks —— DeepSeek Harness bundle patch
+#
+# Mounts the local SolidWorks MCP server through @deepseek-ai/dsh-mcp-client.
+# Tools are then exposed to the model as mcp__solidworks__*.
+#
+# BEFORE USING: replace every <REPO> below with the absolute path to your clone,
+# e.g. C:\Tools\solidworks-mcp  (quotes are required because of the backslashes).
+#
+# Install options:
+#   1. dsh plugin --profile <profile> add link:<path-to-this-folder>
+#   2. paste this file's contents into ~/.dsh/profiles/<profile>/cordis.patch.yml
+
+- insert:
+    - id: mcp-solidworks
+      name: "@deepseek-ai/dsh-mcp-client"
+      config:
+        serverName: solidworks
+        transport: stdio
+        command: '<REPO>\.venv\Scripts\python.exe'
+        args:
+          - '<REPO>\server.py'
+        toolCallTimeoutMs: 120000

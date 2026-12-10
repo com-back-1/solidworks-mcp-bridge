@@ -1,0 +1,25 @@
+{
+  "name": "solidworks-mcp",
+  "version": "1.0.0",
+  "description": "Version-agnostic SolidWorks MCP server (35 CAD tools over COM automation)",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "solidworks",
+    "cad",
+    "mcp",
+    "model-context-protocol",
+    "com-automation"
+  ],
+  "license": "MIT",
+  "files": [
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
